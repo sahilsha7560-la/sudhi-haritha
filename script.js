@@ -26,8 +26,8 @@ const $ = id => document.getElementById(id);
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Opening doors ----------
-   A tap or a swipe anywhere on them opens the invitation, and the music begins with it */
+/* ---------- Opening screen ----------
+   A tap or a swipe anywhere on it opens the invitation, and the music begins with it */
 {
   const doors = $('doors'), behind = document.querySelectorAll('#main, #next, #music');
   behind.forEach(el => { el.inert = true; });
@@ -36,8 +36,8 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (doors.classList.contains('open')) return;
     doors.classList.add('open');
     behind.forEach(el => { el.inert = false; });
-    setTimeout(() => root.classList.remove('shut'), calm ? 0 : 650);  // the ribbon falls as the doors part
-    setTimeout(() => doors.remove(), calm ? 0 : 2900);
+    setTimeout(() => root.classList.remove('shut'), calm ? 0 : 500);  // the ribbon falls as the halves part
+    setTimeout(() => doors.remove(), calm ? 0 : 1900);
   };
   ['click', 'touchmove', 'wheel'].forEach(t => doors.addEventListener(t, open, { passive: true }));
 }
@@ -216,7 +216,7 @@ document.querySelectorAll('[data-optional]').forEach(img => {
 
   // The page itself loads first, then the song
   addEventListener('load', () => {
-    root.classList.contains('shut') ? load() : play();    // behind closed doors it waits for the guest
+    root.classList.contains('shut') ? load() : play();    // behind the opening screen it waits for the guest
     setTimeout(() => {
       if (!music.paused || !wanted || button.hidden) return;
       hint.hidden = false;
