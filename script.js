@@ -26,6 +26,22 @@ const $ = id => document.getElementById(id);
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- Opening doors ----------
+   A tap or a swipe anywhere on them opens the invitation, and the music begins with it */
+{
+  const doors = $('doors'), behind = document.querySelectorAll('#main, #next, #music');
+  behind.forEach(el => { el.inert = true; });
+  if (!location.hash) history.scrollRestoration = 'manual';          // always open on the first page
+  const open = () => {
+    if (doors.classList.contains('open')) return;
+    doors.classList.add('open');
+    behind.forEach(el => { el.inert = false; });
+    setTimeout(() => root.classList.remove('shut'), calm ? 0 : 650);  // the ribbon falls as the doors part
+    setTimeout(() => doors.remove(), calm ? 0 : 2900);
+  };
+  ['click', 'touchmove', 'wheel'].forEach(t => doors.addEventListener(t, open, { passive: true }));
+}
+
 /* ---------- Page turn: the calendar page stays put while the cover slides over it ---------- */
 const video = $('couple');
 const datePage = $('date');
@@ -174,7 +190,8 @@ document.querySelectorAll('[data-optional]').forEach(img => {
   music.volume = MUSIC_VOLUME;
   music.preload = 'metadata';
 
-  const play = () => music.play().catch(() => {});
+  const load = () => { if (!music.src) music.src = MUSIC_FILE; };
+  const play = () => { load(); return music.play().catch(() => {}); };
   const onTouch = e => { if (wanted && !e.target.closest?.('#music')) play(); };
   const stopWaiting = () => { touches.forEach(t => removeEventListener(t, onTouch, true)); hint.hidden = true; };
   const show = () => {
@@ -199,8 +216,7 @@ document.querySelectorAll('[data-optional]').forEach(img => {
 
   // The page itself loads first, then the song
   addEventListener('load', () => {
-    music.src = MUSIC_FILE;
-    play();
+    root.classList.contains('shut') ? load() : play();    // behind closed doors it waits for the guest
     setTimeout(() => {
       if (!music.paused || !wanted || button.hidden) return;
       hint.hidden = false;

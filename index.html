@@ -28,8 +28,9 @@
 <link rel="preload" href="assets/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cinzel-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/wax-seal.webp" as="image">
 <link rel="preload" href="assets/save-the-date.webp" as="image">
-<script>document.documentElement.className = 'js';</script>
+<script>document.documentElement.className = 'js shut';</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -54,6 +55,31 @@
   <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M20.500 11.700a8.500 8.500 0 0 1-12.600 7.400L3.500 20.500l1.400-4.300a8.500 8.500 0 1 1 15.600-4.500z"/><path d="M9 14.500l5-5M10.500 9.500H14V13"/></g></symbol>
   <symbol id="i-heart" viewBox="0 0 48 44"><path fill="currentColor" d="M24 42C9.500 31.500 2 23.800 2 14.600 2 7.200 7.400 2 13.800 2c4.300 0 8 2.200 10.200 6 2.200-3.800 5.900-6 10.200-6C40.600 2 46 7.200 46 14.600 46 23.800 38.500 31.500 24 42z"/></symbol>
 </svg>
+
+<!-- ============ 00 · Opening doors ============ -->
+<!-- The names are read out on the cover page, so screen readers only meet the button here -->
+<div class="doors" id="doors">
+  <div class="doors-light" aria-hidden="true"></div>
+  <div class="leaf leaf-l" aria-hidden="true">
+    <div class="leaf-face">
+      <div class="leaf-arch"><p class="script">Sudhi</p></div>
+      <div class="leaf-rail"></div>
+      <div class="leaf-panel"></div>
+      <img class="leaf-floral" src="assets/floral-gold.webp" alt="" width="760" height="766" decoding="async">
+    </div>
+    <img class="leaf-seal" src="assets/wax-seal.webp" alt="" width="460" height="459">
+  </div>
+  <div class="leaf leaf-r" aria-hidden="true">
+    <div class="leaf-face">
+      <div class="leaf-arch"><p class="script">Haritha</p></div>
+      <div class="leaf-rail"></div>
+      <div class="leaf-panel"></div>
+      <img class="leaf-floral" src="assets/floral-gold.webp" alt="" width="760" height="766" decoding="async">
+    </div>
+    <img class="leaf-seal" src="assets/wax-seal.webp" alt="" width="460" height="459">
+  </div>
+  <button class="btn btn-solid doors-open" type="button">Open Invitation</button>
+</div>
 
 <main id="main">
 
@@ -248,6 +274,6 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.500V5.500l10-2v12"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/><path class="slash" d="M3.500 3.500l17 17"/></svg>
 </button>
 
-<script src="script.js" defer></script>
+<script src="script.js" defer onerror="document.documentElement.classList.remove('shut')"></script>
 </body>
 </html>

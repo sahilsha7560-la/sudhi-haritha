@@ -2,7 +2,7 @@
    Sudhi & Haritha · wedding reception invitation
    1 Tokens  2 Base  3 Paper, gold, florals  4 Save the date  5 Cover
    6 Family  7 Reception  8 Ceremony  9 Gallery  10 Wishes
-   11 Closing  12 Music, progress  13 Motion preferences
+   11 Closing  12 Music, progress  13 Opening doors  14 Motion preferences
    ===================================================================== */
 
 /* ---------- 1 Tokens ---------- */
@@ -301,7 +301,80 @@ section{position:relative;isolation:isolate;overflow:hidden;background:var(--pap
 /* pages that are off screen stop animating, to save battery */
 .rest *,.rest *::after{animation-play-state:paused!important}
 
-/* ---------- 13 Motion preferences ---------- */
+/* ---------- 13 Opening doors ----------
+   <html class="shut"> until the guest opens them: the page behind is held still and its entrance waits */
+.shut,.shut body{overflow:hidden}
+.shut main *,.shut .next{animation-play-state:paused!important}
+.doors{display:none;position:fixed;inset:0 auto 0 0;width:100vw;z-index:40;overflow:hidden;perspective:max(1300px,150vw);perspective-origin:50% 46%;cursor:pointer;touch-action:none;
+  --lock:61%;                                  /* height of the seal on the doors */
+  --rail:clamp(58px,8svh,84px);
+  --seal:clamp(132px,min(38vw,21svh),196px);
+  --gap:clamp(12px,1.800vw,26px);              /* wood left around the panels */
+  --band:clamp(11px,1.500vw,18px)}             /* kasavu on the meeting edges */
+.shut .doors,.doors.open{display:block}
+
+/* lamplight waiting behind the doors; a line of it shows along the join */
+.doors-light{position:absolute;inset:0;background:radial-gradient(70% 80% at 50% 58%,#F6C566 0,#E3A046 45%,#8A3A1E 100%)}
+.doors-light::after{content:"";position:absolute;inset:0;background:radial-gradient(52% 58% at 50% 58%,#FFF6DF,rgb(255 226 160/.7) 45%,rgb(255 214 130/0))}
+
+.leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;will-change:transform}
+.leaf-l{left:-1px;transform-origin:0 50%}
+.leaf-r{right:-1px;transform-origin:100% 50%}
+.leaf-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:linear-gradient(rgb(255 214 170/.07),transparent 30%,rgb(20 0 6/.34)),var(--paper),#5A0A20}
+/* the thickness of the door, seen as it swings */
+.leaf::after{content:"";position:absolute;top:0;bottom:0;width:20px;background:linear-gradient(90deg,#A47C3C,#5b3d17)}
+.leaf-l::after{left:100%;transform-origin:0 50%;transform:rotateY(90deg)}
+.leaf-r::after{right:100%;transform-origin:100% 50%;transform:rotateY(-90deg)}
+/* the kasavu edge, and the shade that gathers as a door turns from the light */
+.leaf-face::before{content:"";position:absolute;inset-block:0;width:var(--band);z-index:2;background:
+  linear-gradient(90deg,rgb(53 20 0/.75),transparent 16%),
+  linear-gradient(90deg,transparent 58%,var(--ivory) 0 76%,transparent 0),
+  repeating-linear-gradient(rgb(82 52 12/.26) 0 1px,transparent 1px 3px),
+  linear-gradient(#A47C3C,#EBD49D 22%,#C6A15B 40%,#F0DCA9 58%,#C6A15B 74%,#A47C3C);box-shadow:0 0 14px rgb(20 0 6/.6)}
+.leaf-l .leaf-face::before{right:0;scale:-1 1}
+.leaf-r .leaf-face::before{left:0}
+.leaf-face::after{content:"";position:absolute;inset:0;z-index:5;background:#1c0207;opacity:0}
+
+/* carved panels: the two arches meet as one */
+.leaf-arch,.leaf-panel{position:absolute;border:1px solid var(--gold);background:var(--brocade) 50% 50%/clamp(84px,20vw,120px) auto,#480716;
+  box-shadow:0 0 0 4px #5A0A20,0 0 0 5px color-mix(in srgb,var(--gold) 50%,transparent),inset 0 0 0 1px rgb(20 0 6/.5),inset 0 10px 26px rgb(20 0 6/.62),inset 0 -2px 10px rgb(20 0 6/.4)}
+.leaf-l :is(.leaf-arch,.leaf-panel){left:var(--gap);right:calc(var(--band) + var(--gap)*.8)}
+.leaf-r :is(.leaf-arch,.leaf-panel){right:var(--gap);left:calc(var(--band) + var(--gap)*.8)}
+.leaf-arch{top:calc(var(--gap) + 4px);bottom:calc(100% - var(--lock) + var(--rail)/2 + 12px);display:grid;place-items:end center;padding-bottom:clamp(30px,9svh,96px)}
+.leaf-l .leaf-arch{border-top-left-radius:100% min(46vw,38svh)}
+.leaf-r .leaf-arch{border-top-right-radius:100% min(46vw,38svh)}
+.leaf-panel{top:calc(var(--lock) + var(--rail)/2 + 12px);bottom:calc(var(--gap) + 4px)}
+.leaf .script{font-size:clamp(2.200rem,min(12.400vw,13svh),7.400rem);color:var(--ivory);text-shadow:0 2px 10px rgb(20 0 6/.7)}
+
+/* brass studs along the lock rail */
+.leaf-rail{position:absolute;inset-inline:0;top:calc(var(--lock) - var(--rail)/2);height:var(--rail);--stud:clamp(28px,2.700vw,40px);background:
+  radial-gradient(circle at 42% 38%,#FFF8E4 0,rgb(255 243 207/0) 17%) 50% 50%/var(--stud) var(--stud) space no-repeat,
+  radial-gradient(circle closest-side,#E9D097 0,#C6A15B 34%,#8A6229 56%,#5b3d17 62%,rgb(20 0 6/.55) 65%,transparent 92%) 50% 50%/var(--stud) var(--stud) space no-repeat}
+
+.leaf-floral{position:absolute;top:0;width:min(var(--floral),46svh);max-width:none;z-index:1}
+.leaf-r .leaf-floral{right:-4px}
+.leaf-l .leaf-floral{left:-4px;scale:-1 1}
+
+/* the wax seal is the lock: each door keeps its half when it breaks. The break stays left of
+   the join, since the right-hand door is painted over the left one */
+.leaf-seal{position:absolute;z-index:3;top:calc(var(--lock) - var(--seal)/2);width:var(--seal);max-width:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf-l .leaf-seal{right:calc(var(--seal)/-2 - 1px);clip-path:polygon(0 0,49% 0,51% 11%,47.500% 21%,50.500% 33%,46.500% 45%,49.500% 56%,45.500% 66%,49.500% 78%,46.500% 89%,50% 100%,0 100%)}
+.leaf-r .leaf-seal{left:calc(var(--seal)/-2 - 1px);clip-path:polygon(100% 0,47.500% 0,49.500% 11%,46% 21%,49% 33%,45% 45%,48% 56%,44% 66%,48% 78%,45% 89%,48.500% 100%,100% 100%)}
+
+.doors-open{position:absolute;z-index:4;left:50%;top:calc(var(--lock) + var(--seal)/2 + clamp(20px,3.600svh,40px));translate:-50% 0;white-space:nowrap}
+
+/* opening */
+html:not(.shut) .doors{pointer-events:none}
+.open .leaf{transition:transform 2.500s cubic-bezier(.55,.03,.25,1) .3s}
+.open .leaf-l{transform:rotateY(-96deg)}
+.open .leaf-r{transform:rotateY(96deg)}
+.open .leaf-face::after{opacity:.6;transition:opacity 1.700s ease-in .5s}
+.open .doors-light{opacity:0;transition:opacity 1.400s ease 1.300s}
+.open .doors-light::after{opacity:0;transition:opacity .9s ease .95s}
+.open .doors-open{opacity:0;transition:opacity .35s}
+
+/* ---------- 14 Motion preferences ---------- */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
