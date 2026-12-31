@@ -75,6 +75,24 @@ addEventListener('load', addPetals);
 
 /* ---------- Scroll line and gold sheen ---------- */
 const goldBands = document.querySelectorAll('.kasavu');
+const next = $('next'), cover = $('hero');
+
+// The arrow first shows the rest of the calendar page (the countdown), then goes on to the couple's page
+next.querySelector('a').addEventListener('click', e => {
+  e.preventDefault();
+  const rest = datePage.offsetHeight - innerHeight;
+  const top = rest > 60 && scrollY < rest - 40 ? rest : cover.offsetTop;
+  scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
+});
+function updateArrow() {
+  const rest = Math.max(0, datePage.offsetHeight - innerHeight);
+  next.classList.toggle('at-top', rest > 60 && scrollY < rest - 40);        // soft fade over the text still to come
+  next.classList.toggle('gone', scrollY > rest + innerHeight * .18);
+}
+updateArrow();
+addEventListener('resize', updateArrow);
+addEventListener('load', updateArrow);
+
 let ticking = false;
 addEventListener('scroll', () => {
   if (ticking) return;
@@ -84,6 +102,7 @@ addEventListener('scroll', () => {
     $('progress').style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
     const sheen = (scrollY * .12 % 200).toFixed(1) + '%';            // light moving across the gold
     goldBands.forEach(b => b.style.setProperty('--sheen', sheen));
+    updateArrow();
     ticking = false;
   });
 }, { passive: true });
