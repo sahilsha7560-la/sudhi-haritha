@@ -4,9 +4,9 @@ PUT IT ONLINE
 Upload everything in this folder to Netlify, Vercel or any web hosting.
 index.html must stay at the top level. There is nothing to build.
 
-AFTER YOU HAVE THE WEB ADDRESS (needed for the WhatsApp picture)
-In index.html, find the two lines marked (DOMAIN) and write the full address:
-  https://your-address.com/assets/og-image.jpg
+WEB ADDRESS
+The WhatsApp preview is set for https://sudhi-haritha.vercel.app/
+If the address changes, update it near the top of index.html.
 
 MUSIC
 The song is assets/music.mp3. Replace that file to change it, or delete it for no music.
